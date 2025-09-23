@@ -1,14 +1,13 @@
 from flask import Flask, request, jsonify, render_template
 from flask_cors import CORS
 
-# Tells flask that this is the main file.
 app = Flask(__name__)
 CORS(app)
 
 # Route decorator - Whenever someone visits root URL, run home function. 
 @app.route("/")
 def home():
-    return "Flask is running!"            # Sends index.html file from templates folder to browser.
+    return "Flask is running!"            
 
 # Whenever Javascript sends a POST request to /update_bank, run update_bank function.
 @app.route("/update_bank", methods=["POST"])        # Methods = ["POST"] lets front end send data to server.
@@ -17,7 +16,6 @@ def update_bank():
     bank = data.get("bank")                         # Bank variable stores value of "bank" key.
     result = data.get("result")                     # Result variable stores value of "result" key.
 
-    # If - Elif condition to change the value of bank based on the result.
     if result == "win":
         bank *= 1.5
     elif result == "lose":
